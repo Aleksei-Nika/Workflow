@@ -18,7 +18,7 @@ export function cvReducer(state, action){
                 ...state,
                 personalInfo: {
                     ...state.personalInfo,
-                    [action.paylod.field]: action.payload.value
+                    [action.payload.field]: action.payload.value
                 }
             }
         
@@ -51,7 +51,12 @@ export function cvReducer(state, action){
     }
 }
 
-const CVContext = createContext(null);
+export function CVContext(){
+    const Context = createContext(null);
+    return (
+        Context
+    )
+} 
 
 export const CVProvider = ({ children }) => {
     const [state, dispatch] = useReducer(cvReducer, initialState)
